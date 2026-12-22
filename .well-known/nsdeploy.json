@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "veritascare_clinic",
+      "front_man": "clinic_concierge",
+      "aliases": [
+        "veritascare_clinic",
+        "clinic_concierge"
+      ],
+      "url": "veritascare_clinic"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

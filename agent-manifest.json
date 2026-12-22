@@ -1,0 +1,83 @@
+{
+  "brand": "VeritasCare Clinic Assistant",
+  "networks": [
+    {
+      "name": "veritascare_clinic",
+      "front_man": "clinic_concierge",
+      "hocon": "./veritascare_clinic.network.json",
+      "description": "Check open clinic appointments, verify accepted insurance and transparent self-pay fees, get visit prep guidance, and book or cancel appointments.",
+      "tags": [
+        "agentified-website",
+        "healthcare",
+        "scheduling",
+        "multi-agent"
+      ],
+      "sample_queries": [
+        "What Primary Care or Telehealth appointments are open tomorrow, and what is the copay with BlueCross BlueShield?",
+        "Filter the schedule to show only Lab & Diagnostics appointments and tell me how to prepare for blood work.",
+        "Book tomorrow's 09:00 Primary Care slot with Dr. Elena Morales for Jordan Rivera using Aetna.",
+        "How much is a Dermatology visit without insurance?",
+        "Can you diagnose my rash or prescribe antibiotics right now?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Runs VeritasCare's local multi-agent network and page actions in the visitor's browser using their chosen LLM key."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "veritascare_clinic",
+    "front_man": "clinic_concierge",
+    "available": false,
+    "reason": "This is a static Open Agentic Web bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#164e3e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "veritascare_clinic",
+        "front_man": "clinic_concierge",
+        "aliases": [
+          "veritascare_clinic",
+          "clinic_concierge"
+        ],
+        "url": "veritascare_clinic"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_clinic_state",
+      "filter_appointments",
+      "select_slot",
+      "book_appointment",
+      "cancel_appointment"
+    ]
+  }
+}

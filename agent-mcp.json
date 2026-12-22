@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "veritascare_clinic",
+  "front_man": "clinic_concierge",
+  "available": false,
+  "reason": "This is a static Open Agentic Web bundle; a public MCP facade requires an application host."
+}

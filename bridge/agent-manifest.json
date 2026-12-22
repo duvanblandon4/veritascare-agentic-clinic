@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "veritascare_clinic"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

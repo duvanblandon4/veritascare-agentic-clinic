@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VeritasCare Community Clinic — Open Agentic Healthcare Scheduling</title>
+  <meta name="description" content="Transparent primary care, dermatology, pediatrics, and lab scheduling in Austin, TX. Powered by an Open Agentic Web browser-native multi-agent assistant.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./assistant.css">
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#top">Veritas<span>Care</span></a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#schedule">Open Appointments</a></li>
+          <li><a href="#pricing">Transparent Fees</a></li>
+          <li><a href="#book-section">Book Visit</a></li>
+          <li><a class="btn btn-primary" href="#assistant">AI Clinic Concierge</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Austin, Texas · Open Agentic Community Clinic</span>
+          <h1>Modern neighborhood care with <em>transparent</em> scheduling.</h1>
+          <p class="hero-lead">
+            Same-week Primary Care, Dermatology, Pediatrics, and Lab visits—in person or via Telehealth. Browse open times below or ask our browser-native AI concierge using your own LLM key.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#schedule">Browse Open Times →</a>
+            <a class="btn btn-outline" href="#assistant">Open AI Concierge</a>
+          </div>
+          <div class="trust-row">
+            <div><strong>$25–$30</strong><span>In-Network Copays</span></div>
+            <div><strong>$65–$135</strong><span>Transparent Self-Pay</span></div>
+            <div><strong>BYOK</strong><span>Privacy-First AI Agent</span></div>
+          </div>
+        </div>
+
+        <aside class="clinic-card" aria-label="Clinic hours and emergency notice">
+          <h2>Clinic Details</h2>
+          <p class="clinic-addr">420 Cedar Grove Ave, Suite 210, Austin, TX 78702<br>Phone: (512) 555-0194</p>
+          <dl class="hours-dl">
+            <div><dt>Mon – Fri</dt><dd>08:00 – 19:00</dd></div>
+            <div><dt>Saturday</dt><dd>09:00 – 15:00</dd></div>
+            <div><dt>Sunday</dt><dd>Closed</dd></div>
+          </dl>
+          <p class="safety-box">
+            <strong>Emergency Notice:</strong> For chest pain, severe bleeding, or difficulty breathing, call <strong>911</strong> immediately.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="schedule" class="container section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Live Availability</span>
+          <h2>Open Appointment Slots</h2>
+          <p class="muted">Filter manually or ask the AI concierge below to filter and book for you.</p>
+        </div>
+        <div class="filter-controls">
+          <label>
+            <span>Specialty</span>
+            <select id="filter-specialty">
+              <option value="all">All Specialties</option>
+              <option value="primary-care">Primary Care</option>
+              <option value="dermatology">Dermatology</option>
+              <option value="pediatrics">Pediatrics</option>
+              <option value="lab-diagnostics">Lab &amp; Diagnostics</option>
+            </select>
+          </label>
+          <label>
+            <span>Visit Mode</span>
+            <select id="filter-mode">
+              <option value="all">In-Person &amp; Telehealth</option>
+              <option value="In-Person">In-Person Only</option>
+              <option value="Telehealth">Telehealth Only</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="slots-grid" class="slots-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="pricing" class="warm-band section">
+      <div class="container">
+        <span class="eyebrow">No Surprise Bills</span>
+        <h2>Accepted Insurance &amp; Self-Pay Pricing</h2>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Primary Care</h3>
+            <p class="fee">$95 <span>self-pay</span></p>
+            <p class="muted">30 min · Annual exams, sick visits, chronic care check-ins.</p>
+          </article>
+          <article class="price-card">
+            <h3>Dermatology</h3>
+            <p class="fee">$135 <span>self-pay</span></p>
+            <p class="muted">30 min · Skin checks, acne, eczema, mole evaluations.</p>
+          </article>
+          <article class="price-card">
+            <h3>Pediatrics</h3>
+            <p class="fee">$105 <span>self-pay</span></p>
+            <p class="muted">30 min · Well-child checks, immunizations, school physicals.</p>
+          </article>
+          <article class="price-card">
+            <h3>Lab &amp; Diagnostics</h3>
+            <p class="fee">$65 <span>self-pay</span></p>
+            <p class="muted">20 min · Blood panels, lipid &amp; glucose testing (8–12h fasting).</p>
+          </article>
+        </div>
+        <p class="insurances-note">
+          <strong>In-Network Insurance:</strong> BlueCross BlueShield ($25 copay), Cigna ($25 copay), Aetna ($30 copay), UnitedHealthcare ($30 copay).
+        </p>
+      </div>
+    </section>
+
+    <section id="book-section" class="container section">
+      <div class="booking-split">
+        <div class="panel">
+          <span class="eyebrow">Direct Booking</span>
+          <h2>Reserve a Session Appointment</h2>
+          <p class="muted">Session demo booking—no payment card required.</p>
+          <form id="manual-book-form" class="book-form">
+            <div class="field">
+              <label for="book-slot">Appointment Slot</label>
+              <select id="book-slot" required></select>
+            </div>
+            <div class="field">
+              <label for="book-name">Patient Full Name</label>
+              <input id="book-name" type="text" placeholder="e.g. Jordan Rivera" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="book-insurance">Insurance / Coverage</label>
+              <select id="book-insurance" required>
+                <option value="BlueCross BlueShield">BlueCross BlueShield ($25 copay)</option>
+                <option value="Aetna">Aetna ($30 copay)</option>
+                <option value="UnitedHealthcare">UnitedHealthcare ($30 copay)</option>
+                <option value="Cigna">Cigna ($25 copay)</option>
+                <option value="Self-Pay (No Insurance)">Self-Pay (No Insurance)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="book-reason">Reason for Visit (Non-Emergency)</label>
+              <input id="book-reason" type="text" placeholder="e.g. Annual physical or fasting blood panel">
+            </div>
+            <button type="submit" class="btn btn-primary" style="inline-size: 100%;">Confirm Session Booking</button>
+          </form>
+          <p id="booking-feedback" class="feedback" role="status"></p>
+        </div>
+
+        <div class="panel">
+          <span class="eyebrow">Your Session Visits</span>
+          <h2>Booked Appointments</h2>
+          <p class="muted">Appointments booked manually or by the AI concierge appear here in real time.</p>
+          <div id="appointments-list" class="appointments-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="container assistant" aria-labelledby="assistant-heading">
+      <span class="eyebrow">Open Agentic Web · Multi-Agent Runtime</span>
+      <h2 id="assistant-heading">Ask VeritasCare Clinic Concierge</h2>
+      <p>Check live appointment openings, compare insurance copays vs. self-pay fees, get visit preparation instructions, and book or cancel visits with browser confirmation.</p>
+      <p class="assistant-note">Your messages and this page's clinic data go only to the LLM provider you choose in the settings below. You confirm every booking or cancellation in a browser dialog before it runs.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© VeritasCare Community Clinic · Open Agentic Web MVP 0.3 Reference Implementation</div>
+      <div>
+        <a href="./agent-manifest.json">agent-manifest.json</a> ·
+        <a href="./veritascare_clinic.network.json">veritascare_clinic.network.json</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
